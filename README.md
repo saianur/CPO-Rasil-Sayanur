@@ -24,7 +24,7 @@ PHP және MySQL көмегімен жасалған оқу жобасы. Бе
 Қажетті орта: Docker Desktop және Docker Compose.
 
 ```bash
-git clone <осы-репозиторийдің-URL-мекенжайы>
+git clone https://github.com/saianur/CPO-Rasil-Sayanur.git
 cd CPO-Rasil-Sayanur
 docker compose up --build -d
 ```
