@@ -1,0 +1,1 @@
+PASS: task pages, zero boundaries, anonymous redirect, server validation, registration, wrong password, login, create, search, update, delete cancellation, confirmed delete, SQL injection, CSRF, logout
