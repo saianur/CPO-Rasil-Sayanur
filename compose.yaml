@@ -1,0 +1,30 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8000"
+    environment:
+      DB_HOST: db
+      DB_NAME: php_sozh
+      DB_USER: sozh
+      DB_PASS: local_study_password
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: php_sozh
+      MYSQL_USER: sozh
+      MYSQL_PASSWORD: local_study_password
+      MYSQL_ROOT_PASSWORD: local_root_password
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+volumes:
+  dbdata:

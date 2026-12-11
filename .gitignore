@@ -1,0 +1,11 @@
+# Local credentials and generated files
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+*.sql.gz
+vendor/
+node_modules/
+.idea/
+.vscode/
